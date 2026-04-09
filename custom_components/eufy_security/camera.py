@@ -73,7 +73,7 @@ class EufySecurityCamera(Camera, EufySecurityEntity):
     def __init__(self, coordinator: EufySecurityDataUpdateCoordinator, metadata: Metadata) -> None:
         Camera.__init__(self)
         EufySecurityEntity.__init__(self, coordinator, metadata)
-        self._attr_supported_features = CameraEntityFeature.STREAM
+        self._attr_supported_features = CameraEntityFeature.STREAM | CameraEntityFeature.ON_OFF
         self._attr_name = f"{self.product.name}"
 
         # camera image
